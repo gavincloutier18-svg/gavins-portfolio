@@ -1,0 +1,33 @@
+# Plain static site: hand-saved HTML pages with no framework, package manager
+# or build step. Netlify publishes the folder below as-is.
+[build]
+  publish = "gavins portfolio"
+
+# There is no index.html, so send visitors at the site root to the main page.
+[[redirects]]
+  from = "/"
+  to = "/gavinsportfolio's%20strawpage.html"
+  status = 302
+
+# The saved Google Fonts stylesheets have no file extension. Browsers ignore
+# stylesheets that are not served as text/css, so set the type explicitly.
+# Each path is listed both decoded and URL-encoded so the rule matches either way.
+[[headers]]
+  for = "/gavinsportfolio's strawpage_files/css"
+  [headers.values]
+    Content-Type = "text/css; charset=utf-8"
+
+[[headers]]
+  for = "/gavinsportfolio's%20strawpage_files/css"
+  [headers.values]
+    Content-Type = "text/css; charset=utf-8"
+
+[[headers]]
+  for = "/gavinsportfolio's 2 strawpage_files/css"
+  [headers.values]
+    Content-Type = "text/css; charset=utf-8"
+
+[[headers]]
+  for = "/gavinsportfolio's%202%20strawpage_files/css"
+  [headers.values]
+    Content-Type = "text/css; charset=utf-8"
